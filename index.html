@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf9f6">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>绣迹 · 刺绣图案生成器</title>
+<link rel="stylesheet" href="studio.css">
+<link rel="icon" href="mark.svg">
+</head>
+<body>
+<header>
+  <div class="brand"><img src="mark.svg" alt="" width="36" height="36"><b>绣迹</b><i>Stitch Studio</i></div>
+  <div class="titlegroup"><input id="title" aria-label="作品名称" maxlength="36" value="海风与蝶" size="12"><button data-act="rename" aria-label="重命名" data-icon="edit"></button></div>
+  <div class="actions">
+    <button data-act="projects" class="sampleBtn" data-icon="tiles" title="作品示例与本地工程" aria-label="作品示例与本地工程">示例与工程</button>
+    <button data-act="undo" data-icon="undo" title="撤销 ⌘Z"></button>
+    <button data-act="redo" data-icon="redo" title="重做 ⇧⌘Z"></button>
+    <span class="sep"></span>
+    <button data-act="help" data-icon="help" title="使用指南"></button>
+    <button data-act="export" class="primary" data-icon="download">导出作品</button>
+  </div>
+</header>
+<main>
+  <aside class="library" id="library">
+    <div class="libtop">
+      <div class="hrow"><h2>图案库 <small id="total"></small></h2><button data-act="import" class="thin" data-icon="plus">导入图案</button></div>
+      <nav id="categories" aria-label="图案分类"></nav>
+    </div>
+    <div id="shelf" class="scroller"></div>
+    <div class="libfoot"><div class="segments" id="mode">
+      <button data-act="replace" data-icon="replace" class="chosen">替换当前</button><button data-act="append" data-icon="newLayer">叠加图案</button>
+    </div></div>
+  </aside>
+  <section class="desk">
+    <div class="menubar">
+      <label class="selector"><span data-icon="ratio"></span>
+        <select id="ratio" aria-label="画布比例"><option value="3:4">3 : 4</option><option value="1:1">1 : 1</option><option value="4:5">4 : 5</option><option value="2:3">2 : 3</option><option value="9:16">9 : 16</option><option value="4:3">4 : 3</option><option value="16:9">16 : 9</option></select>
+        <span data-icon="down"></span>
+      </label>
+      <span id="dims" class="mono"></span>
+      <div class="spacer"></div>
+      <button data-act="compare" data-icon="compare" title="查看底图，按住空格可临时对比">原图</button>
+      <div class="zoom">
+        <button data-act="out" data-icon="minus" title="缩小视图"></button>
+        <button data-act="fit" id="zoom" title="适应窗口">100%</button>
+        <button data-act="in" data-icon="plus" title="放大视图"></button>
+      </div>
+      <button data-act="fullscreen" data-icon="expand" title="放大预览"></button>
+    </div>
+    <div id="viewport">
+      <div id="sheet"><canvas id="art" width="900" height="1200" tabindex="0" aria-label="刺绣画布，拖动位置，滚轮缩放选中图层，方向键微调"></canvas>
+      <div id="frame" hidden><b data-h="nw"></b><b data-h="ne"></b><b data-h="se"></b><b data-h="sw"></b><i data-h="r" data-icon="rotate"></i></div>
+      <div id="gx" hidden></div><div id="gy" hidden></div></div>
+      <div id="drop" hidden>拖入照片或图案</div>
+    </div>
+    <div class="under"><div class="toolbar">
+      <button data-act="picture" data-icon="image">换照片</button><span class="sep"></span>
+      <button data-act="center" title="居中" data-icon="center"></button>
+      <button data-act="flip" title="左右翻转" data-icon="flip"></button>
+      <button data-act="rotate" title="旋转 90°" data-icon="rotate"></button>
+      <span class="sep"></span>
+      <button data-act="copy" title="复制图层" data-icon="copy"></button>
+      <button data-act="remove" title="删除图层" data-icon="trash"></button>
+    </div></div>
+  </section>
+  <nav id="mobile"><button data-act="goLib" data-icon="tiles">图案库</button><button data-act="goStyle" data-icon="sliders" class="active">图层与样式</button><button data-act="goPhoto" data-icon="image">底图</button></nav>
+  <aside class="options scroller" id="options">
+    <section class="layerblock">
+      <div class="hrow"><h2>图层 <small id="layerCount"></small></h2><div class="tools">
+        <button data-act="raise" data-icon="up" title="上移一层"></button><button data-act="lower" data-icon="down" title="下移一层"></button>
+        <button data-act="add" data-icon="plus" title="添加图层"></button>
+      </div></div>
+      <div id="layers" class="scroller"></div>
+    </section>
+    <div id="settings"></div>
+  </aside>
+</main>
+<div id="notice" role="status"></div>
+<dialog id="dialog" aria-labelledby="dialogTitle"><div class="dialoghead"><h2 id="dialogTitle"></h2><button data-act="close" data-icon="close" title="关闭"></button></div><div id="dialogBody"></div></dialog>
+<input hidden type="file" id="photos" accept="image/jpeg,image/png,image/webp,image/avif,image/gif">
+<input hidden type="file" id="patterns" accept="image/*,.svg">
+<script src="assets.js"></script>
+<script src="animals.js"></script>
+<script src="botanics.js"></script>
+<script src="ornaments.js"></script>
+<script src="floss.js"></script>
+<script src="stitches.js"></script>
+<script src="app.js"></script>
+</body></html>
